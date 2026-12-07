@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cvqxhwm0jej8u"]
+
+[ext_resource type="Script" uid="uid://grllrebgo34t" path="res://Scripts/TeleportPair.gd" id="1_8o2d2"]
+[ext_resource type="Texture2D" uid="uid://bs3ymigqgnlee" path="res://Assets/teleport_pad.png" id="1_50hxm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tbx86"]
+size = Vector2(8, 8)
+
+[node name="Teleport pair" type="Node2D" unique_id=1706282304]
+script = ExtResource("1_8o2d2")
+
+[node name="Pad1" type="Area2D" parent="." unique_id=500937942]
+collision_mask = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Pad1" unique_id=595926586]
+texture = ExtResource("1_50hxm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pad1" unique_id=61221309]
+shape = SubResource("RectangleShape2D_tbx86")
+
+[node name="Pad2" type="Area2D" parent="." unique_id=1077649758]
+collision_mask = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Pad2" unique_id=1173313682]
+texture = ExtResource("1_50hxm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pad2" unique_id=802054422]
+shape = SubResource("RectangleShape2D_tbx86")
+
+[connection signal="area_entered" from="Pad1" to="." method="_on_pad_1_area_entered"]
+[connection signal="area_exited" from="Pad1" to="." method="_on_pad_1_area_exited"]
+[connection signal="body_entered" from="Pad1" to="." method="_on_pad_1_body_entered"]
+[connection signal="body_exited" from="Pad1" to="." method="_on_pad_1_body_exited"]
+[connection signal="area_entered" from="Pad2" to="." method="_on_pad_2_area_entered"]
+[connection signal="area_exited" from="Pad2" to="." method="_on_pad_2_area_exited"]
+[connection signal="body_entered" from="Pad2" to="." method="_on_pad_2_body_entered"]
+[connection signal="body_exited" from="Pad2" to="." method="_on_pad_2_body_exited"]

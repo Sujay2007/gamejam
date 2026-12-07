@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c1dv213gh25lr"]
+
+[ext_resource type="Script" uid="uid://bjd5nxa506rp7" path="res://Scripts/dir.gd" id="1_wbfsg"]
+[ext_resource type="Texture2D" uid="uid://bntgxtgos5nro" path="res://Assets/Up.png" id="2_d6bv5"]
+[ext_resource type="Texture2D" uid="uid://utn1tqen38ls" path="res://Assets/Down.png" id="3_2b0li"]
+[ext_resource type="Texture2D" uid="uid://t7m4t3xasd70" path="res://Assets/Left.png" id="4_mqe08"]
+[ext_resource type="Texture2D" uid="uid://bektetxf2jo4u" path="res://Assets/Right.png" id="5_jc8su"]
+
+[node name="Dir" type="Node2D" unique_id=1347934703]
+script = ExtResource("1_wbfsg")
+
+[node name="up" type="Sprite2D" parent="." unique_id=1905927496]
+texture = ExtResource("2_d6bv5")
+
+[node name="down" type="Sprite2D" parent="." unique_id=103168753]
+texture = ExtResource("3_2b0li")
+
+[node name="left" type="Sprite2D" parent="." unique_id=1970975139]
+texture = ExtResource("4_mqe08")
+
+[node name="right" type="Sprite2D" parent="." unique_id=1314979874]
+texture = ExtResource("5_jc8su")
