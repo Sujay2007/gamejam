@@ -43,6 +43,7 @@ animations = [{
 size = Vector2(4, 4)
 
 [node name="Player" type="AnimatedSprite2D" unique_id=962533939]
+z_index = 10
 sprite_frames = SubResource("SpriteFrames_tbx86")
 animation = &"Walk"
 autoplay = "Walk"

@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bdfachextams0" path="res://Assets/platform.png" id="1_u52ul"]
 [ext_resource type="Texture2D" uid="uid://dd60mpux03w5c" path="res://Assets/shadow.png" id="2_k5f4k"]
-[ext_resource type="Script" uid="uid://depsksjmye5i0" path="res://Scenes/level.gd" id="3_6phgx"]
+[ext_resource type="Script" uid="uid://depsksjmye5i0" path="res://Scripts/level.gd" id="3_6phgx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6phgx"]
 texture = ExtResource("2_k5f4k")
@@ -149,4 +149,6 @@ sources/2 = SubResource("TileSetAtlasSource_k5f4k")
 z_index = 3
 tile_set = SubResource("TileSet_fwof2")
 format = 2
+layer_1/name = "Layer1"
+layer_1/z_index = -3
 script = ExtResource("3_6phgx")
