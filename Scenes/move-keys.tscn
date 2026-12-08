@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bektetxf2jo4u" path="res://Assets/Right.png" id="5_wlvbt"]
 
 [node name="Move-keys" type="Node2D" unique_id=1347934703]
+self_modulate = Color(1, 1, 1, 0)
 z_index = 5
 script = ExtResource("1_38imk")
 

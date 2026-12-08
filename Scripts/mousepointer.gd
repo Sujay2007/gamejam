@@ -16,6 +16,7 @@ func _ready() -> void:
 	pass
 
 func _process(delta: float) -> void:
+	self_modulate = 0
 	position = get_global_mouse_position().snapped(GRIDSIZE)
 	showOnly(direction[current_direction])
 	#we give a preview of which move-keys we're going to place.
@@ -24,18 +25,25 @@ func _process(delta: float) -> void:
 	for body in bodies:
 		if body.is_in_group("TileMap"):
 			overlapping = true
-	if overlapping:
+	if overlapping and Levels.phase==0:
 		visible = true;
 	else:
 		visible = false
-	if Input.is_action_just_pressed("click") and overlapping:
+	if Input.is_action_just_pressed("RMB") and overlapping:
+		if DIR_dict.has(position):
+			Levels.move_keys[DIR_dict[position].direction]+=1
+			DIR_dict[position].queue_free()
+			DIR_dict.erase(position)
+	if Input.is_action_just_pressed("LMB") and overlapping and Levels.move_keys[direction[current_direction]]>0:
 		var direction_obj = DIR.instantiate()
 		direction_obj.position = position
 		direction_obj.showOnly(direction[current_direction])
 		if DIR_dict.has(position):
+			Levels.move_keys[DIR_dict[position].direction]+=1
 			DIR_dict[position].queue_free()
+			
 		DIR_dict[position] = direction_obj
-		print(DIR_dict)
+		Levels.move_keys[direction[current_direction]]-=1
 		get_tree().current_scene.add_child(direction_obj)
 	if Input.is_action_just_pressed("scroll_up"):
 		current_direction = (current_direction+1)%4;
@@ -43,6 +51,7 @@ func _process(delta: float) -> void:
 		current_direction = (current_direction-1+4)%4;
 	#controls to change and place move-keys.
 	#Right now, it's scroll wheel to change and click to place.
+
 func showOnly(dirName):
 	for child in get_children():
 		if child.name == dirName:
