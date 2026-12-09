@@ -38,12 +38,14 @@ func _process(delta: float) -> void:
 			if scale<Vector2(0.4, 0.4) and not reloading:
 				reloading = true
 				visible = false;
+				Levels.move_keys = Levels.last_move_keys
 				tree.reload_current_scene()
 		rotation = cos(Time.get_ticks_msec() / 1000.0 * 5) * 0.2 #simple walk animation
 		if overlapping and !flag_reached: 
 			position+=movement[current_movement] * delta * 60; #returns the vector2 containing by which we move the player.
 		if flag_reached: #next level code
 			Levels.level_number+=1
+			Levels.last_move_keys = Levels.move_keys
 			get_tree().reload_current_scene()
 		if tree.current_scene != null and tree.current_scene.Tiles.has(position.snapped(GRIDSIZE)) and position.snapped(GRIDSIZE)!=last_tile and round(position) == round(position.snapped(GRIDSIZE)): 
 			#Here is where we snap the player to a move-key if it's approx. on top of it.
