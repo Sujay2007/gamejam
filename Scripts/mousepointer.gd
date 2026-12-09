@@ -29,12 +29,12 @@ func _process(delta: float) -> void:
 		visible = true;
 	else:
 		visible = false
-	if Input.is_action_just_pressed("RMB") and overlapping:
+	if Input.is_action_just_pressed("RMB") and overlapping and Levels.phase==0:
 		if DIR_dict.has(position):
 			Levels.move_keys[DIR_dict[position].direction]+=1
 			DIR_dict[position].queue_free()
 			DIR_dict.erase(position)
-	if Input.is_action_just_pressed("LMB") and overlapping and Levels.move_keys[direction[current_direction]]>0:
+	if Input.is_action_just_pressed("LMB") and overlapping and Levels.move_keys[direction[current_direction]]>0 and Levels.phase==0:
 		var direction_obj = DIR.instantiate()
 		direction_obj.position = position
 		direction_obj.showOnly(direction[current_direction])
@@ -45,9 +45,9 @@ func _process(delta: float) -> void:
 		DIR_dict[position] = direction_obj
 		Levels.move_keys[direction[current_direction]]-=1
 		get_tree().current_scene.add_child(direction_obj)
-	if Input.is_action_just_pressed("scroll_up"):
+	if Input.is_action_just_pressed("scroll_up") and Levels.phase==0:
 		current_direction = (current_direction+1)%4;
-	if Input.is_action_just_pressed("scroll_down"):
+	if Input.is_action_just_pressed("scroll_down") and Levels.phase==0:
 		current_direction = (current_direction-1+4)%4;
 	#controls to change and place move-keys.
 	#Right now, it's scroll wheel to change and click to place.
