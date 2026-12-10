@@ -7,7 +7,7 @@ var init_mouse_pos: Vector2 = Vector2.ZERO
 var init_camera_pos: Vector2 = Vector2.ZERO
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	if Levels.phase == 0:
+	if Levels.phase == 02:
 		position = player.position
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

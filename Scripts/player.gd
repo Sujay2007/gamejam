@@ -1,5 +1,6 @@
 extends AnimatedSprite2D
 #I used AnimatedSprite2D since we don't have collisions atm, but idk if something else might be better instead.
+@onready var game: Node2D = $".."
 
 var movement = {"up":Vector2(0, -0.2),"down":Vector2(0, 0.2),"left":Vector2(-0.2, 0),"right":Vector2(0.2, 0)}
 #We assign four simple movements for player and use a Vector2 to change its position by that value. 
@@ -25,6 +26,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if Levels.phase==1:
+		self_modulate.a = 1
 		visible = true
 		var tree = get_tree()
 		if tree == null or tree.current_scene == null:
@@ -38,38 +40,31 @@ func _process(delta: float) -> void:
 			if scale<Vector2(0.4, 0.4) and not reloading:
 				reloading = true
 				visible = false;
-				Levels.move_keys = Levels.last_move_keys
+				Levels.move_keys = Levels.last_move_keys.duplicate()
 				tree.reload_current_scene()
 		rotation = cos(Time.get_ticks_msec() / 1000.0 * 5) * 0.2 #simple walk animation
 		if overlapping and !flag_reached: 
 			position+=movement[current_movement] * delta * 60; #returns the vector2 containing by which we move the player.
 		if flag_reached: #next level code
+			Levels.give_reward(Levels.level_number)
 			Levels.level_number+=1
-			Levels.last_move_keys = Levels.move_keys
+			Levels.last_move_keys = Levels.move_keys.duplicate()
 			get_tree().reload_current_scene()
 		if tree.current_scene != null and tree.current_scene.Tiles.has(position.snapped(GRIDSIZE)) and position.snapped(GRIDSIZE)!=last_tile and round(position) == round(position.snapped(GRIDSIZE)): 
 			#Here is where we snap the player to a move-key if it's approx. on top of it.
-			position = position.snapped(GRIDSIZE);
-			last_tile = position.snapped(GRIDSIZE);
-			current_movement = get_tree().current_scene.Tiles[position.snapped(GRIDSIZE)]
+			if game.GhostTiles[position.snapped(GRIDSIZE)]!=1:
+				position = position.snapped(GRIDSIZE);
+				last_tile = position.snapped(GRIDSIZE);
+				current_movement = get_tree().current_scene.Tiles[position.snapped(GRIDSIZE)]
 	else:
 		if transitioning:
 			visible = true
+			self_modulate.a = 1
 		else:
-			visible = false
+			visible = true
+			self_modulate.a = 0.5
 		if Input.is_action_just_pressed("space") and Levels.phase == 0 and !transitioning:
-			visible = true
-			transitioning = true
-			print(3124)
-			visible = true
-			var final_y = position.y
-			position.y-=1000
-			var tween := create_tween()
-			tween.tween_property(self, "position:y", final_y, 0.4)
-			tween.finished.connect(func():
-				transitioning = false
-				Levels.phase = 1
-			)
+			switch_phase()
 				
 func is_overlapping():
 	var bodies = area_2d.get_overlapping_bodies()
@@ -83,3 +78,15 @@ func is_overlapping():
 		if area.is_in_group("Flag"):
 			flag_reached = true 
 	
+func switch_phase():
+	visible = true
+	transitioning = true
+	visible = true
+	var final_y = position.y
+	position.y-=1000
+	var tween := create_tween()
+	tween.tween_property(self, "position:y", final_y, 0.4)
+	tween.finished.connect(func():
+		transitioning = false
+		Levels.phase = 1
+	)

@@ -6,6 +6,7 @@ var current_direction = 0;
 #current_direction variable shows which direction move-keys we place. 
 var direction = ["up", "right", "down", "left"]
 var DIR_dict = Dictionary();
+@onready var game: Node2D = $".."
 #We use DIR_dict to see if a tile already has one move-keys. In which case, we remove it and add the new move-key.
 #We can come up with a better mechanism based on how our placing system might work.
 @onready var area_2d: Area2D = $Area2D
@@ -33,14 +34,24 @@ func _process(delta: float) -> void:
 		if DIR_dict.has(position):
 			Levels.move_keys[DIR_dict[position].direction]+=1
 			DIR_dict[position].queue_free()
+			game.Tiles.erase(position)
 			DIR_dict.erase(position)
-	if Input.is_action_just_pressed("LMB") and overlapping and Levels.move_keys[direction[current_direction]]>0 and Levels.phase==0:
+			game.GhostTiles.erase(position)
+			game.ghost_list.erase(position)
+	if Input.is_action_just_pressed("LMB") and overlapping and Levels.phase==0:
 		var direction_obj = DIR.instantiate()
 		direction_obj.position = position
 		direction_obj.showOnly(direction[current_direction])
 		if DIR_dict.has(position):
 			Levels.move_keys[DIR_dict[position].direction]+=1
 			DIR_dict[position].queue_free()
+		if Levels.move_keys[direction[current_direction]]>0:
+			game.GhostTiles[position] = 0
+			direction_obj.ghost = 0
+		else:
+			game.GhostTiles[position] = 1
+			game.ghost_list.append(position)
+			direction_obj.ghost = 1
 			
 		DIR_dict[position] = direction_obj
 		Levels.move_keys[direction[current_direction]]-=1

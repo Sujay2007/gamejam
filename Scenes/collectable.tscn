@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ch2arg21t0kqo"]
+
+[ext_resource type="Texture2D" uid="uid://dr0bqal4ftha8" path="res://Assets/up_collectable.png" id="1_te2od"]
+[ext_resource type="Script" uid="uid://buqham57de1fq" path="res://Scripts/collectable.gd" id="1_v8770"]
+[ext_resource type="Texture2D" uid="uid://bj0eg7g1jqt3o" path="res://Assets/right_collectable.png" id="2_tp3h4"]
+[ext_resource type="Texture2D" uid="uid://bugiufyetmwd7" path="res://Assets/Down_collectable.png" id="3_63kyv"]
+[ext_resource type="Texture2D" uid="uid://dff35tnkw5ir8" path="res://Assets/left_collectable.png" id="4_oedjf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7nbq1"]
+size = Vector2(8, 12)
+
+[node name="Collectable" type="Area2D" unique_id=1356273435]
+collision_mask = 4
+script = ExtResource("1_v8770")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=721294427]
+shape = SubResource("RectangleShape2D_7nbq1")
+
+[node name="up" type="Sprite2D" parent="." unique_id=513969835]
+texture = ExtResource("1_te2od")
+
+[node name="right" type="Sprite2D" parent="." unique_id=1586032426]
+texture = ExtResource("2_tp3h4")
+
+[node name="down" type="Sprite2D" parent="." unique_id=646147157]
+texture = ExtResource("3_63kyv")
+
+[node name="left" type="Sprite2D" parent="." unique_id=348641295]
+texture = ExtResource("4_oedjf")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
