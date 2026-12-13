@@ -11,6 +11,7 @@ func _process(delta: float) -> void:
 	pass
 
 func revive(dir):
+	Levels.move_keys[dir]+=1
 	var s = len(ghost_list)
 	var found = false;
 	for i in range(s):

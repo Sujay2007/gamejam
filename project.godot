@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="Gamejam"
-run/main_scene="uid://bv3jofm4fvsk8"
+run/main_scene="uid://7kye2c2ejlw5"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
 Levels="*uid://dbgeqi314eos5"
+Music="*uid://r2xdi23hjmgm"
 
 [display]
 

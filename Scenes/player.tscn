@@ -31,6 +31,14 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cvnsp")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvnsp")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6t5aa")
@@ -39,7 +47,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_vgqql")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"walk",
 "speed": 5.0
 }]
 
@@ -65,4 +73,4 @@ shape = SubResource("RectangleShape2D_tbx86")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1194399121]
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_v0iea")
-autoplay = "default"
+autoplay = "walk"

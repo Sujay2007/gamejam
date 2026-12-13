@@ -12,13 +12,19 @@
 [ext_resource type="Script" uid="uid://chtath6er8kx2" path="res://Scripts/move-keys manager.gd" id="8_rfjv2"]
 [ext_resource type="Texture2D" uid="uid://ciecqjya3noa2" path="res://Assets/Tiles/movekeys.png" id="11_85qyi"]
 [ext_resource type="FontFile" uid="uid://of4u2yed2qy6" path="res://Assets/UI/Font/dogicapixelbold.ttf" id="12_iivbl"]
-[ext_resource type="Texture2D" uid="uid://cj8fooksr1y8m" path="res://Assets/Fast_forward_button_up.png" id="14_nb51f"]
+[ext_resource type="Texture2D" uid="uid://wub8nxrl5p6q" path="res://Assets/UI/fastforward.png" id="14_exi56"]
 [ext_resource type="Script" uid="uid://c2pesmpfgiipc" path="res://Scripts/ingame_buttons.gd" id="14_nnt18"]
-[ext_resource type="Texture2D" uid="uid://dylxy6tgnowm5" path="res://Assets/Fast_forward_button_down.png" id="15_nnt18"]
-[ext_resource type="Texture2D" uid="uid://dwlw2eopyqucj" path="res://Assets/play_button_up.png" id="17_7nbq1"]
-[ext_resource type="Texture2D" uid="uid://0fcj04fjyt7h" path="res://Assets/restart_button_up.png" id="17_85qyi"]
-[ext_resource type="Texture2D" uid="uid://dlepal4gfi4gn" path="res://Assets/play_button_down.png" id="18_exi56"]
-[ext_resource type="Texture2D" uid="uid://d1lcv6u82ugn3" path="res://Assets/restart_button_down.png" id="18_iivbl"]
+[ext_resource type="Texture2D" uid="uid://bolv1dggufyea" path="res://Assets/UI/fastforward_pressed.png" id="15_7t8sx"]
+[ext_resource type="Texture2D" uid="uid://d1otdhrbucq4t" path="res://Assets/UI/play..png" id="16_7nbq1"]
+[ext_resource type="Texture2D" uid="uid://x3deulbovofo" path="res://Assets/UI/fastforward_hover.png" id="16_mg4q0"]
+[ext_resource type="Texture2D" uid="uid://bgvnmr3ju3pj6" path="res://Assets/UI/play_pressed.png" id="17_exi56"]
+[ext_resource type="Texture2D" uid="uid://ejskh0fufivb" path="res://Assets/UI/play_hover.png" id="18_7t8sx"]
+[ext_resource type="Texture2D" uid="uid://d3w4x4c1ix1fk" path="res://Assets/UI/restart.png" id="20_7t8sx"]
+[ext_resource type="Texture2D" uid="uid://se5dkgnkk1lg" path="res://Assets/UI/restart_pressed.png" id="21_mg4q0"]
+[ext_resource type="Texture2D" uid="uid://tdmfsupt4g8g" path="res://Assets/UI/restart_hover.png" id="22_vm72l"]
+[ext_resource type="Texture2D" uid="uid://xd5lcyi2cfyc" path="res://Assets/UI/home.png" id="23_vm72l"]
+[ext_resource type="Texture2D" uid="uid://bupl4jytcab12" path="res://Assets/UI/home_hover.png" id="24_22asu"]
+[ext_resource type="Texture2D" uid="uid://dfmd8127s6ofh" path="res://Assets/UI/home_pressed.png" id="24_fkdbe"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mg4q0"]
 texture = ExtResource("7_7t8sx")
@@ -200,33 +206,78 @@ theme_override_font_sizes/font_size = 8
 text = "5"
 
 [node name="In Game buttons" type="CanvasLayer" parent="." unique_id=1355159516]
-scale = Vector2(3, 3)
-transform = Transform2D(3, 0, 0, 3, 0, 0)
 script = ExtResource("14_nnt18")
 
 [node name="SpeedUp" type="TextureButton" parent="In Game buttons" unique_id=1600041714]
-offset_left = 363.6667
+offset_left = 1082.0
 offset_top = 4.6666665
-offset_right = 379.6667
-offset_bottom = 20.666666
-texture_normal = ExtResource("14_nb51f")
-texture_pressed = ExtResource("15_nnt18")
+offset_right = 1146.0
+offset_bottom = 68.666664
+texture_normal = ExtResource("14_exi56")
+texture_pressed = ExtResource("15_7t8sx")
+texture_hover = ExtResource("16_mg4q0")
 
 [node name="Play" type="TextureButton" parent="In Game buttons" unique_id=1330714862]
-offset_left = 363.6667
+offset_left = 1082.0
 offset_top = 4.6666665
-offset_right = 379.6667
-offset_bottom = 20.666666
-texture_normal = ExtResource("17_7nbq1")
-texture_pressed = ExtResource("18_exi56")
+offset_right = 1146.0
+offset_bottom = 68.666664
+texture_normal = ExtResource("16_7nbq1")
+texture_pressed = ExtResource("17_exi56")
+texture_hover = ExtResource("18_7t8sx")
 
 [node name="Restart" type="TextureButton" parent="In Game buttons" unique_id=1962553612]
-offset_left = 347.00003
+offset_left = 1007.0
 offset_top = 4.6666665
-offset_right = 363.00003
-offset_bottom = 20.666666
-texture_normal = ExtResource("17_85qyi")
-texture_pressed = ExtResource("18_iivbl")
+offset_right = 1071.0
+offset_bottom = 68.666664
+texture_normal = ExtResource("20_7t8sx")
+texture_pressed = ExtResource("21_mg4q0")
+texture_hover = ExtResource("22_vm72l")
+
+[node name="Home" type="TextureButton" parent="In Game buttons" unique_id=1560729749]
+offset_left = 933.0
+offset_top = 4.6666665
+offset_right = 997.0
+offset_bottom = 68.666664
+texture_normal = ExtResource("23_vm72l")
+texture_pressed = ExtResource("24_fkdbe")
+texture_hover = ExtResource("24_22asu")
+
+[node name="up" type="Sprite2D" parent="In Game buttons" unique_id=1067326246]
+visible = false
+self_modulate = Color(1, 1, 1, 0.2901961)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("11_85qyi")
+hframes = 6
+vframes = 2
+
+[node name="down" type="Sprite2D" parent="In Game buttons" unique_id=1074088827]
+visible = false
+self_modulate = Color(1, 1, 1, 0.2901961)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("11_85qyi")
+hframes = 6
+vframes = 2
+frame = 1
+
+[node name="left" type="Sprite2D" parent="In Game buttons" unique_id=1871518240]
+visible = false
+self_modulate = Color(1, 1, 1, 0.2901961)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("11_85qyi")
+hframes = 6
+vframes = 2
+frame = 6
+
+[node name="right" type="Sprite2D" parent="In Game buttons" unique_id=709705352]
+visible = false
+self_modulate = Color(1, 1, 1, 0.2901961)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("11_85qyi")
+hframes = 6
+vframes = 2
+frame = 7
 
 [connection signal="pressed" from="Move-keys manager/up" to="Move-keys manager" method="_on_up_pressed"]
 [connection signal="pressed" from="Move-keys manager/down" to="Move-keys manager" method="_on_down_pressed"]
@@ -236,6 +287,7 @@ texture_pressed = ExtResource("18_iivbl")
 [connection signal="button_up" from="In Game buttons/SpeedUp" to="In Game buttons" method="_on_speed_up_button_up"]
 [connection signal="pressed" from="In Game buttons/Play" to="In Game buttons" method="_on_play_pressed"]
 [connection signal="pressed" from="In Game buttons/Restart" to="In Game buttons" method="_on_restart_pressed"]
+[connection signal="pressed" from="In Game buttons/Home" to="In Game buttons" method="_on_home_pressed"]
 
 [editable path="Levels/Level1/Teleport pair"]
 [editable path="Levels/Level2/Teleport pair"]

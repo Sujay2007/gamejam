@@ -26,6 +26,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if Levels.phase==1:
+		$AnimatedSprite2D.play("walk")
 		self_modulate.a = 1
 		visible = true
 		var tree = get_tree()
@@ -57,6 +58,7 @@ func _process(delta: float) -> void:
 				last_tile = position.snapped(GRIDSIZE);
 				current_movement = get_tree().current_scene.Tiles[position.snapped(GRIDSIZE)]
 	else:
+		$AnimatedSprite2D.play("default")
 		if transitioning:
 			visible = true
 			self_modulate.a = 1

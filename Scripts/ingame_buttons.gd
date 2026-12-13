@@ -37,3 +37,7 @@ func _on_restart_pressed() -> void:
 
 func _on_play_pressed() -> void:
 	player.switch_phase()
+
+
+func _on_home_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
