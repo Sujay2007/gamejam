@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://j6djmpe80ixm"]
+
+[ext_resource type="Texture2D" uid="uid://biqutekobk07o" path="res://Assets/Tiles/tileset.png" id="1_e66bb"]
+[ext_resource type="Script" uid="uid://dy5u4x4bsbj2t" path="res://Scripts/spawn.gd" id="2_akeoe"]
+
+[node name="spawn" type="Sprite2D" unique_id=642424633]
+z_index = 5
+texture = ExtResource("1_e66bb")
+hframes = 6
+vframes = 6
+frame = 27
+script = ExtResource("2_akeoe")

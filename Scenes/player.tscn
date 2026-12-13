@@ -1,25 +1,32 @@
 [gd_scene format=3 uid="uid://c1p6jru8esujp"]
 
-[ext_resource type="Texture2D" uid="uid://bo7ydjl58xtfc" path="res://Assets/player.png" id="1_v0iea"]
+[ext_resource type="Texture2D" uid="uid://dnuig7c1wdntv" path="res://Assets/Special/character.png" id="1_cvnsp"]
 [ext_resource type="Script" uid="uid://d1iy052y7cjhs" path="res://Scripts/player.gd" id="2_cvnsp"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_tbx86"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tbx86"]
+size = Vector2(12, 4)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_cvnsp"]
-atlas = ExtResource("1_v0iea")
-region = Rect2(0, 0, 8, 8)
+atlas = ExtResource("1_cvnsp")
+region = Rect2(0, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6t5aa"]
-atlas = ExtResource("1_v0iea")
-region = Rect2(8, 0, 8, 8)
+atlas = ExtResource("1_cvnsp")
+region = Rect2(32, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vgqql"]
-atlas = ExtResource("1_v0iea")
-region = Rect2(16, 0, 8, 8)
+atlas = ExtResource("1_cvnsp")
+region = Rect2(64, 0, 32, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_fkybt"]
-atlas = ExtResource("1_v0iea")
-region = Rect2(24, 0, 8, 8)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_tbx86"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_v0iea"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -30,29 +37,32 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vgqql")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fkybt")
 }],
 "loop": 1,
-"name": &"Walk",
+"name": &"default",
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tbx86"]
-size = Vector2(4, 4)
-
 [node name="Player" type="AnimatedSprite2D" unique_id=962533939]
 z_index = 10
+position = Vector2(0, -7)
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_tbx86")
-animation = &"Walk"
-autoplay = "Walk"
+animation = &"walk"
+autoplay = "walk"
 script = ExtResource("2_cvnsp")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=254930985 groups=["player"]]
 z_index = 10
+position = Vector2(0, 14)
 collision_layer = 4
 collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=132820018]
+position = Vector2(0, -10)
 shape = SubResource("RectangleShape2D_tbx86")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1194399121]
+position = Vector2(0, -16)
+sprite_frames = SubResource("SpriteFrames_v0iea")
+autoplay = "default"

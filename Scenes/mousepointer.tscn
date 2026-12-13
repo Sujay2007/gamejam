@@ -2,10 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cdm3kgopp4gck" path="res://Assets/pointer.png" id="1_6r2l2"]
 [ext_resource type="Script" uid="uid://dgiu7eeuh8vtj" path="res://Scripts/mousepointer.gd" id="2_eoonh"]
-[ext_resource type="Texture2D" uid="uid://bntgxtgos5nro" path="res://Assets/Up.png" id="3_ux6q1"]
-[ext_resource type="Texture2D" uid="uid://utn1tqen38ls" path="res://Assets/Down.png" id="4_nlrko"]
-[ext_resource type="Texture2D" uid="uid://t7m4t3xasd70" path="res://Assets/Left.png" id="5_k7ynd"]
-[ext_resource type="Texture2D" uid="uid://bektetxf2jo4u" path="res://Assets/Right.png" id="6_k70un"]
+[ext_resource type="Texture2D" uid="uid://ciecqjya3noa2" path="res://Assets/Tiles/movekeys.png" id="3_a17il"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tbx86"]
 size = Vector2(6, 6)
@@ -18,22 +15,36 @@ script = ExtResource("2_eoonh")
 [node name="up" type="Sprite2D" parent="." unique_id=1909858745]
 visible = false
 self_modulate = Color(1, 1, 1, 0.2901961)
-texture = ExtResource("3_ux6q1")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_a17il")
+hframes = 6
+vframes = 2
 
 [node name="down" type="Sprite2D" parent="." unique_id=1265641268]
 visible = false
 self_modulate = Color(1, 1, 1, 0.2901961)
-texture = ExtResource("4_nlrko")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_a17il")
+hframes = 6
+vframes = 2
+frame = 1
 
 [node name="left" type="Sprite2D" parent="." unique_id=1918356362]
 visible = false
 self_modulate = Color(1, 1, 1, 0.2901961)
-texture = ExtResource("5_k7ynd")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_a17il")
+hframes = 6
+vframes = 2
+frame = 6
 
 [node name="right" type="Sprite2D" parent="." unique_id=2028572495]
-visible = false
 self_modulate = Color(1, 1, 1, 0.2901961)
-texture = ExtResource("6_k70un")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_a17il")
+hframes = 6
+vframes = 2
+frame = 7
 
 [node name="Area2D" type="Area2D" parent="." unique_id=319350299]
 collision_mask = 2

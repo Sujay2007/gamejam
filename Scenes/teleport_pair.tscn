@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cvqxhwm0jej8u"]
 
 [ext_resource type="Script" uid="uid://grllrebgo34t" path="res://Scripts/TeleportPair.gd" id="1_8o2d2"]
-[ext_resource type="Texture2D" uid="uid://bs3ymigqgnlee" path="res://Assets/teleport_pad.png" id="1_50hxm"]
+[ext_resource type="Texture2D" uid="uid://ciecqjya3noa2" path="res://Assets/Tiles/movekeys.png" id="2_8o2d2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tbx86"]
 size = Vector2(8, 8)
@@ -13,7 +13,10 @@ script = ExtResource("1_8o2d2")
 collision_mask = 4
 
 [node name="Sprite2D" type="Sprite2D" parent="Pad1" unique_id=595926586]
-texture = ExtResource("1_50hxm")
+texture = ExtResource("2_8o2d2")
+hframes = 6
+vframes = 2
+frame = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pad1" unique_id=61221309]
 shape = SubResource("RectangleShape2D_tbx86")
@@ -22,7 +25,10 @@ shape = SubResource("RectangleShape2D_tbx86")
 collision_mask = 4
 
 [node name="Sprite2D" type="Sprite2D" parent="Pad2" unique_id=1173313682]
-texture = ExtResource("1_50hxm")
+texture = ExtResource("2_8o2d2")
+hframes = 6
+vframes = 2
+frame = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pad2" unique_id=802054422]
 shape = SubResource("RectangleShape2D_tbx86")
